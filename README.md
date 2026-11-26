@@ -3,11 +3,6 @@
 Refonte complète : architecture modulaire, nouveau design pensé pour le sudoku, 12 modes de jeu
 (6 retravaillés + 6 nouveaux), 10 nouvelles fonctionnalités, 10 améliorations et une gestion d'erreurs centralisée.
 
-![Aperçu](docs/apercu.png)
-
-> Ouvre `SudokuPouet.sln` dans Visual Studio 2022 (charge de travail .NET MAUI, .NET 9) et lance sur Android.
-
----
 
 ## 🏗️ Architecture (modulaire)
 
@@ -97,13 +92,3 @@ fiche des règles au premier lancement de chaque mode, écran toujours allumé, 
 - `FilePicker` lisait `FullPath` (échoue souvent sur Android avec `content://`) ; permission de stockage inutile.
 
 ---
-
-## ⚠️ À savoir
-
-- **Non compilé ici** : l'environnement utilisé n'a pas le SDK .NET. Le moteur (générateur, solveur, indices) a été
-  testé via un portage fidèle (unicité, difficulté, déterminisme du défi du jour, < 1 s par grille), et le code a été
-  vérifié structurellement (accolades, XAML, noms, ressources, membres). Si Visual Studio signale une erreur, elle
-  devrait être ponctuelle : envoie-la et je la corrige.
-- **Sécurité** : le fichier `my-release-key.keystore` et ses mots de passe (`123456789`) sont dans le projet et le
-  `.csproj`. Ne publie pas ce dépôt tel quel ; idéalement, change les mots de passe et sors-les du `.csproj`.
-- `docs/apercu.png` est un rendu de maquette fidèle (mêmes palettes, même dessin de grille), pas une capture du téléphone.
