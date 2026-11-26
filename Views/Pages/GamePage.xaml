@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:SudokuPouet.Views.Controls"
+    x:Class="SudokuPouet.Views.Pages.GamePage"
+    Background="{DynamicResource BgBrush}">
+
+    <Grid>
+        <!-- ================= Plateau de jeu ================= -->
+        <Grid x:Name="MainLayout"
+              RowDefinitions="Auto,Auto,Auto,*,Auto,Auto"
+              RowSpacing="10"
+              Padding="14,12,14,16"
+              MaximumWidthRequest="640">
+
+            <!-- Barre du haut -->
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Button Text="‹" FontSize="26" Style="{StaticResource IconButton}" Clicked="OnBackClicked" />
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                    <Label x:Name="ModeTitle" Style="{StaticResource H2}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="ModeSubtitle" Style="{StaticResource Muted}" FontSize="12" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Button x:Name="PauseButton" Grid.Column="2" Text="⏸" Style="{StaticResource IconButton}" Clicked="OnPauseClicked" />
+            </Grid>
+
+            <!-- Bandeau de stats -->
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6,10">
+                <Grid x:Name="StatsGrid" ColumnDefinitions="*,*,*,*" />
+            </Border>
+
+            <!-- Messages (indices, alertes, état du mode) -->
+            <Border x:Name="Banner" Grid.Row="2" IsVisible="False" StrokeThickness="0" Padding="14,10"
+                    StrokeShape="RoundRectangle 14">
+                <Label x:Name="BannerLabel" FontSize="13" FontFamily="OpenSansSemibold" />
+            </Border>
+
+            <!-- Grille -->
+            <Grid x:Name="BoardHost" Grid.Row="3">
+                <controls:BoardView x:Name="Board" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Outils -->
+            <Grid x:Name="ToolsGrid" Grid.Row="4" ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="6" />
+
+            <!-- Pavé numérique -->
+            <Grid x:Name="PadGrid" Grid.Row="5" ColumnSpacing="6" />
+        </Grid>
+
+        <!-- ================= Chargement ================= -->
+        <Grid x:Name="LoadingOverlay" BackgroundColor="{DynamicResource BgColor}">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="14">
+                <ActivityIndicator IsRunning="True" WidthRequest="44" HeightRequest="44" />
+                <Label x:Name="LoadingLabel" Text="Préparation de la grille…" Style="{StaticResource Muted}"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- ================= Pause ================= -->
+        <Grid x:Name="PauseOverlay" IsVisible="False" BackgroundColor="#99000000">
+            <Border Style="{StaticResource Card}" VerticalOptions="Center" HorizontalOptions="Center"
+                    WidthRequest="310" Padding="24">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="⏸" FontSize="44" HorizontalTextAlignment="Center" />
+                    <Label Text="Pause" Style="{StaticResource H1}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="PauseDetails" Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                    <Button Text="▶  Reprendre" Clicked="OnResumeClicked" />
+                    <Button Text="🔁  Recommencer cette grille" Style="{StaticResource GhostButton}" Clicked="OnRestartClicked" />
+                    <Button Text="🏠  Menu (partie sauvegardée)" Style="{StaticResource GhostButton}" Clicked="OnQuitClicked" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- ================= Résultat ================= -->
+        <Grid x:Name="ResultOverlay" IsVisible="False" BackgroundColor="#B3000000">
+            <Border x:Name="ResultCard" Style="{StaticResource Card}" VerticalOptions="Center" HorizontalOptions="Center"
+                    WidthRequest="330" Padding="24">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="ResultEmoji" FontSize="54" HorizontalTextAlignment="Center" />
+                    <Label x:Name="ResultTitle" Style="{StaticResource H1}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="ResultStars" FontSize="34" TextColor="{DynamicResource AccentColor}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="ResultSubtitle" Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                    <Grid x:Name="ResultStats" ColumnDefinitions="*,*,*" Margin="0,6" />
+                    <VerticalStackLayout x:Name="ResultExtras" Spacing="6" />
+                    <Button Text="🔁  Rejouer" Clicked="OnPlayAgainClicked" />
+                    <Button Text="🏠  Accueil" Style="{StaticResource GhostButton}" Clicked="OnHomeClicked" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- Confettis par-dessus tout, sans bloquer le toucher -->
+        <GraphicsView x:Name="ConfettiView" InputTransparent="True" IsVisible="False" />
+    </Grid>
+</ContentPage>

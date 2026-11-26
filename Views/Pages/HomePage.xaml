@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SudokuPouet.Views.Pages.HomePage"
+    Background="{DynamicResource BgBrush}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,28,20,28" Spacing="18" MaximumWidthRequest="560">
+
+            <!-- En-tête -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                <GraphicsView x:Name="LogoView" WidthRequest="62" HeightRequest="62" />
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                    <Label Text="Sudoku Pouet" Style="{StaticResource Display}" />
+                    <Label x:Name="GreetingLabel" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Reprendre -->
+            <Border x:Name="ContinueCard" Style="{StaticResource HeroCard}" IsVisible="False">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="REPRENDRE LA PARTIE" FontFamily="OpenSansSemibold" FontSize="12"
+                               CharacterSpacing="1.5" TextColor="{DynamicResource OnPrimaryColor}" Opacity="0.8" />
+                        <Label x:Name="ContinueTitle" FontFamily="OpenSansSemibold" FontSize="20"
+                               TextColor="{DynamicResource OnPrimaryColor}" />
+                        <Label x:Name="ContinueDetails" FontSize="13" TextColor="{DynamicResource OnPrimaryColor}" Opacity="0.85" />
+                        <ProgressBar x:Name="ContinueProgress" Margin="0,8,0,0" HeightRequest="6" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1" WidthRequest="54" HeightRequest="54" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 27" BackgroundColor="{DynamicResource OnPrimaryColor}"
+                            VerticalOptions="Center">
+                        <Label Text="▶" FontSize="22" TextColor="{DynamicResource PrimaryColor}"
+                               HorizontalOptions="Center" VerticalOptions="Center" Margin="3,0,0,0" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Button x:Name="NewGameButton" Text="＋  Nouvelle partie" Style="{StaticResource PrimaryButton}" Clicked="OnNewGameClicked" />
+
+            <!-- Défi du jour -->
+            <Border x:Name="DailyCard" Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <Border WidthRequest="52" HeightRequest="52" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                            BackgroundColor="{DynamicResource PrimarySoftColor}" VerticalOptions="Center">
+                        <Label x:Name="DailyIcon" Text="📅" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                        <Label Text="Défi du jour" Style="{StaticResource H2}" />
+                        <Label x:Name="DailyDetails" Style="{StaticResource Muted}" FontSize="13" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="0">
+                        <Label x:Name="StreakLabel" FontFamily="OpenSansSemibold" FontSize="18" HorizontalTextAlignment="End" />
+                        <Label Text="série" Style="{StaticResource Muted}" FontSize="11" HorizontalTextAlignment="End" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Tuiles -->
+            <Label Text="EXPLORER" Style="{StaticResource Overline}" Margin="4,4,0,-6" />
+            <Grid x:Name="TilesGrid" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12" />
+
+            <Label x:Name="FooterLabel" Style="{StaticResource Muted}" FontSize="12" HorizontalTextAlignment="Center" Margin="0,6,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

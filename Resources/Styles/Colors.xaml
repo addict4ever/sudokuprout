@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Valeurs par défaut (thème « Papier »). ThemeService remplace ces couleurs au démarrage
+    et à chaque changement de thème : l'interface les lit via DynamicResource, donc tout se met à jour en direct.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="BgColor">#F6F3EE</Color>
+    <Color x:Key="BgAltColor">#ECE6DC</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceAltColor">#F1EEE8</Color>
+    <Color x:Key="BorderColor">#E2DDD3</Color>
+    <Color x:Key="PrimaryColor">#2F6FED</Color>
+    <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+    <Color x:Key="PrimarySoftColor">#E3ECFE</Color>
+    <Color x:Key="AccentColor">#F2A541</Color>
+    <Color x:Key="TextColor">#1B2A41</Color>
+    <Color x:Key="TextMutedColor">#6B7A90</Color>
+    <Color x:Key="SuccessColor">#2FA66A</Color>
+    <Color x:Key="DangerColor">#D64545</Color>
+    <Color x:Key="WarningColor">#E8933A</Color>
+
+    <LinearGradientBrush x:Key="BgBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F6F3EE" Offset="0" />
+        <GradientStop Color="#ECE6DC" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Couleurs conservées pour compatibilité -->
+    <Color x:Key="Primary">#2F6FED</Color>
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+</ResourceDictionary>
